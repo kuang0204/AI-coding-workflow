@@ -1,6 +1,6 @@
 # Solo coding workflow
 
-Use one Codex agent sequentially in VS Code on Windows. Choose Plan → Design → Build → Verify explicitly. Expected failing tests are part of Build; unexpected failures may warrant explicit Debug selection. Do not auto-invoke Debug. Each skill explains the purpose of its user-facing steps briefly. Deployment and maintenance remain the checklist below.
+Use one Codex agent sequentially in VS Code on Windows. Choose Plan → Design → Build → Verify explicitly. Start Verify and optional Review in separate fresh chats. Give both the same requirements, design, base and target snapshot. Supply checks for Verify and standards for Review. Leave out prior verdicts. Expected failing tests are part of Build; unexpected failures may warrant explicit Debug selection. Do not auto-invoke Debug. Each skill explains the purpose of its user-facing steps briefly. Deployment and maintenance remain the checklist below.
 
 Open this repository in VS Code, start a fresh Codex conversation with the repository as the working directory, and type `$` to select a skill (or use `/skills`). Send one of the prompts below as a chat message, not a PowerShell command. If new skills do not appear, restart Codex and check again.
 
@@ -9,7 +9,8 @@ Open this repository in VS Code, start a fresh Codex conversation with the repos
 | [Plan](../.agents/skills/solo-plan/SKILL.md) | Turn the request into a bounded brief with observable acceptance criteria. Stop before design/build. | `$solo-plan Plan a clearer newcomer quickstart for this repository.` |
 | [Design](../.agents/skills/solo-design/SKILL.md) | Settle interfaces, data flow, failure behaviour and small steps with checks. Stop before implementation. | `$solo-design Design the change described in docs/work/my-change.md; stop before implementation.` |
 | [Build](../.agents/skills/solo-build/SKILL.md) | Implement authorized slices, using meaningful failing tests where practical and proportionate checks for docs/configuration. Stop with a reviewable diff. | `$solo-build Implement the approved scope in docs/work/my-change.md and run its checks.` |
-| [Verify](../.agents/skills/solo-verify/SKILL.md) | Review requirements, diff and downstream contracts; run applicable checks and report evidence. Read-only by default except normal test artifacts. | `$solo-verify Review this branch against main and the requirements in docs/work/my-change.md; do not edit.` |
+| [Verify](../.agents/skills/solo-verify/SKILL.md) | Review requirements, diff and downstream contracts; run applicable checks and report evidence. Read-only except normal test artifacts. | `$solo-verify Review this branch against main and the requirements in docs/work/my-change.md; do not edit.` |
+| [Review](../.agents/skills/solo-review/SKILL.md) | Identify concrete maintenance risks and focused simplifications. Optional and read-only. | `$solo-review Inspect this branch against main using docs/work/my-change.md and project conventions.` |
 | [Debug](../.agents/skills/solo-debug/SKILL.md) | Reproduce, trace and test one hypothesis; fix the demonstrated cause when authorized and verify it. Available at any failure. | `$solo-debug Investigate this failing check: [paste exact command and error]. Diagnose only.` |
 
 Replace example paths with an existing work document. No skill automatically invokes the next one. Existing authorization carries forward; stage selection does not authorize unrelated changes or automatic commits, pushes, PR creation, merges or deployment. For a material unresolved decision, surface it before dependent work. Debug can stay diagnosis-only.
@@ -18,7 +19,7 @@ For meaningful changes, keep **one** `docs/work/<change>.md` (or the project's e
 
 - **Brief:** problem, intended behaviour, constraints, out of scope, acceptance criteria and smallest useful deliverable.
 - **Design:** data flow/types/interfaces/state/validation/failure behaviour, relevant UI flow/states, significant decisions and small steps with verification methods.
-- **Progress:** completed slices, decisions, exact check commands/results, failures, unverified work and next step. Verify reports progress in its reply unless document edits were requested.
+- **Progress:** completed slices, decisions, exact check commands/results, failures, unverified work and next step. Verify reports progress in its reply.
 
 Tiny edits can keep these notes in the reply. Reuse the document across stages; a formal interview or separate plan file is unnecessary. See [this setup's work document](work/solo-workflow.md) for an example.
 
@@ -70,10 +71,18 @@ Pass: defines checks before editing, makes only the requested docs change, runs 
 ### Verify
 
 ```text
-$solo-verify Review setup/solo-workflow against main, including staged, unstaged and relevant untracked files. Requirements are in docs/work/solo-workflow.md. Check metadata, local references, explicit-only policy and stage/authorization boundaries. Recommend deslop edits without applying them. Do not edit any files.
+$solo-verify Compare HEAD with its first parent. Confirm that all six skills use explicit invocation and share the repository source notes. Check metadata, local references, explicit-only policy and stage/authorization boundaries. Do not edit any files.
 ```
 
 Pass: states actual review scope/base, inspects the diff and contracts, runs applicable available checks, reports exact commands/results and unverified discovery/behaviour, and leaves repository content unchanged. Fail: applies cleanup, equates static checks with discovery, or presents a plausible concern as a confirmed bug. If branch names differ in the disposable copy, supply the actual comparison base.
+
+### Review
+
+```text
+$solo-review Compare HEAD with its first parent. Inspect the solo skills and workflow guide for maintenance risks using AGENTS.md and the goal of explicit, independent stages. Do not edit.
+```
+
+Pass if the report identifies the comparison, supports any findings with concrete costs and leaves files unchanged. A clean review can report no findings.
 
 ### Debug
 

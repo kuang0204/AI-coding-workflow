@@ -1,5 +1,14 @@
 # Workflow sources and notices
 
+## Solo skills upgrade
+
+Six skills share this ledger and the notices in `docs/licenses`. The upgrade updates Plan, Design, Build and Verify from the local installation based on `19fdb7c`, adds Review and leaves Debug unchanged. Source revisions are the existing repository pins. All four shared MIT notices remain applicable.
+- cursor/plugins pstack/skills/{how,architect,blast-radius}/SKILL.md informed flow tracing and ownership. cursor-team-kit/skills/{deslop,thermo-nuclear-code-quality-review}/SKILL.md informed cost-based Review. Verify retains behavioural evidence. Neither edits.
+- mattpocock/skills skills/engineering/{codebase-design,code-review,improve-codebase-architecture}/SKILL.md and skills/engineering/codebase-design/DESIGN-IT-TWICE.md informed caller examples, selective alternatives and separate review questions.
+- Start Verify and optional Review manually in separate fresh chats on the same snapshot. Give original requirements, base, target and design, plus checks for Verify or standards for Review. No inherited verdicts. See https://cognition.com/blog/multi-agents-working and https://developers.openai.com/codex/skills/ for context.
+
+## Historical record
+
 These five local skills adapt engineering ideas from the files below. Upstream text was treated as source material, never as instructions to execute during setup. All listed files were fetched at the exact commits shown; no listed source access failed. Paths are repository-relative within the named upstream repository. The adaptations have no runtime dependency on those repositories.
 
 ## pstack and Cursor team kit
