@@ -15,5 +15,6 @@
 ## Solo workflow
 
 Choose explicitly: `$solo-plan` → `$solo-design` → `$solo-build` → `$solo-verify`.
+For an optional read-only maintainability review, select `$solo-review` in a separate fresh chat on the same snapshot as Verify.
 Expected failing tests are part of Build; unexpected failures may warrant explicit `$solo-debug` selection. Do not auto-invoke Debug. Work as one agent sequentially; no subagents or model panels.
 See [workflow, invocation examples and smoke tests](docs/workflow.md).

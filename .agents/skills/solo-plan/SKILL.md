@@ -21,7 +21,7 @@ Turn the request into a small, useful outcome the user can review.
 
 ## Procedure
 
-1. Inspect the affected code, docs, existing behaviour and available checks. Look up repository facts yourself so the user only decides unresolved choices.
+1. Trace one relevant input from entry to outcome through code and checks. In the brief cite the owning file, a pattern to reuse and where the change fits. For new work, name the nearest precedent or say none exists. Resolve repository facts yourself.
 2. Separate known requirements, safe assumptions and material unknowns. Ask only questions whose answers could change scope, acceptance or a significant constraint; give a recommendation and its reason.
 3. Bound the interview to at most two short rounds, normally no more than three questions each. Stop sooner when sufficient. At the limit, record remaining assumptions and blockers; never treat silence as approval of a material choice.
 4. Write a concise brief containing:
